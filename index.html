@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Món quà 19/11 đặc biệt dành cho Hoàng Anh của em ❤️</title>
+    <style>
+      /* ================================================= */
+      /* === 1. STYLES CHUNG CHO TOÀN BỘ TRANG (LAYOUT) === */
+      /* ================================================= */
+      body {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        margin: 0;
+        background-color: #f47ba4; /* Nền hồng nhạt mặc định */
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        overflow: hidden;
+        perspective: 1000px;
+        transition: background-color 0.8s ease-in-out;
+      }
+
+      /* Khi trang cuối active, đổi nền body thành đen */
+      body.dark-background {
+        background-color: #000;
+      }
+
+      /* Container chứa các trang */
+      .container {
+        width: 90vw;
+        max-width: 600px;
+        height: 80vh;
+        max-height: 700px;
+        position: relative;
+        z-index: 100;
+      }
+
+      /* Định dạng chung cho mỗi trang */
+      .page {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        padding: 30px;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        text-align: center;
+        box-sizing: border-box;
+        background-color: white;
+        opacity: 0;
+        transform: scale(0.8) rotateY(90deg);
+        transition: all 0.8s ease-in-out;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+      }
+
+      /* Hiển thị trang đang active */
+      .page.active {
+        opacity: 1;
+        transform: scale(1) rotateY(0deg);
+        z-index: 10;
+      }
+
+      /* Nội dung và Nút bấm (giữ nguyên) */
+      h1 {
+        color: #e77791;
+        font-size: 2.2em;
+        margin-bottom: 15px;
+        text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+      }
+      /* ... CSS cho h2, p, ul, li ... */
+      h2 {
+        color: #4a4a4a;
+        font-size: 1.5em;
+        margin-bottom: 10px;
+      }
+      p {
+        color: #333;
+        line-height: 1.7;
+        font-size: 1.1em;
+        margin: 10px 0;
+      }
+      ul {
+        list-style: none;
+        padding: 0;
+        margin-bottom: 20px;
+      }
+      li {
+        margin-bottom: 8px;
+        color: #555;
+        font-size: 1.05em;
+      }
+      .btn {
+        /* ... CSS cho nút bấm ... */
+        background-color: #ff527b;
+        color: white;
+        border: none;
+        padding: 12px 25px;
+        border-radius: 30px;
+        font-size: 1.1em;
+        cursor: pointer;
+        transition: background-color 0.3s, transform 0.1s;
+        box-shadow: 0 4px 6px rgba(255, 82, 123, 0.4);
+        white-space: nowrap;
+      }
+      .btn:hover {
+        background-color: #e63960;
+        transform: translateY(-2px);
+      }
+      .btn:active {
+        transform: translateY(0);
+      }
+      .nav-buttons {
+        /* ... CSS cho container nút ... */
+        margin-top: 30px;
+        display: flex;
+        gap: 15px;
+        justify-content: center;
+      }
+      .back-btn {
+        /* ... CSS cho nút quay lại ... */
+        background-color: #f0f0f0;
+        color: #ff527b;
+        box-shadow: none;
+        border: 2px solid #ff527b;
+      }
+      .back-btn:hover {
+        background-color: #ff527b;
+        color: white;
+        box-shadow: 0 4px 6px rgba(255, 82, 123, 0.4);
+      }
+
+      /* ================================================= */
+      /* === 2. STYLES RIÊNG CHO CÁC TRANG CỤ THỂ === */
+      /* ================================================= */
+
+      
+      #page1 {
+        background: linear-gradient(135deg, #e8a3c2 0%, #ffe0e6 100%);
+      }
+
+      .page-image {
+        width: 80%;
+        height: auto;
+        max-height: 60%;
+        object-fit: cover;
+        border-radius: 15px;
+        border: 8px solid #ffd1e0;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        margin-top: 20px;
+        transition: transform 0.5s ease-in-out;
+      }
+      .page-image:hover {
+        transform: scale(1.05);
+      }
+      #page2 {
+        background-color: #f1a7c5;
+      }
+
+      /* Trang 3 - Kết thúc */
+      #page3 {
+        background: linear-gradient(45deg, #fa77b0 0%, #ffc0cb 100%);
+        overflow: hidden;
+        color: #333;
+        transition: background-color 0.8s ease-in-out, color 0.8s ease-in-out;
+        position: relative;
+      }
+      #page3.active {
+        background-color: transparent;
+        color: white;
+        box-shadow: none;
+      }
+      #page3.active h1,
+      #page3.active h2,
+      #page3.active p,
+      #page3.active li {
+        color: white;
+      }
+
+      /* HIỆU ỨNG TRÁI TIM XOAY KIM TUYẾN */
+      .glowing-heart {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%) rotateY(0deg);
+        font-size: 8em;
+        color: #ff527b;
+        animation: rotate-heart 8s linear infinite,
+          heart-glow 2s ease-in-out infinite alternate;
+        text-shadow: 0 0 10px #ff527b, 0 0 20px #ff527b, 0 0 30px #ff527b;
+        z-index: 10;
+        opacity: 0;
+        transition: opacity 1s ease-in-out;
+      }
+      .page.active .glowing-heart {
+        opacity: 1;
+      }
+
+      @keyframes rotate-heart {
+        0% {
+          transform: translate(-50%, -50%) rotateY(0deg);
+        }
+        100% {
+          transform: translate(-50%, -50%) rotateY(360deg);
+        }
+      }
+      /* ================================================= */
+/* === KEYFRAMES CHO TRANG 1: HIỆU ỨNG TIM ĐẬP === */
+/* ================================================= */
+@keyframes subtle-heartbeat {
+  0% {
+    transform: scale(1);
+  }
+  20% {
+    transform: scale(1.02);
+  }
+  40% {
+    transform: scale(1);
+  }
+  60% {
+    transform: scale(1.01);
+  }
+  80% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+      @keyframes heart-glow {
+        0% {
+          text-shadow: 0 0 10px #ff527b, 0 0 20px #ff527b, 0 0 30px #ff527b;
+        }
+        50% {
+          text-shadow: 0 0 15px #ff527b, 0 0 25px #ff527b, 0 0 40px #ff527b,
+            0 0 50px #ff527b;
+        }
+        100% {
+          text-shadow: 0 0 10px #ff527b, 0 0 20px #ff527b, 0 0 30px #ff527b;
+        }
+      }
+      /* Trang 1 - Bổ sung */
+#page1 h1 {
+  /* Thêm dòng này để áp dụng hiệu ứng */
+  animation: subtle-heartbeat 3s ease-in-out infinite; 
+}
+
+      /* ================================================= */
+      /* === 3. HIỆU ỨNG PHÁO HOA CHỮ/TRÁI TIM & MƯA TRÁI TIM === */
+      /* ================================================= */
+      #effects-canvas {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 1;
+        pointer-events: none;
+        display: none;
+      }
+      #effects-canvas.active {
+        display: block;
+      }
+
+      /* --- STYLE CHUNG CHO CÁC HẠT (PHÁO HOA) --- */
+      .particle {
+        position: absolute;
+        opacity: 0;
+        pointer-events: none;
+        font-size: 1.2em;
+        line-height: 1;
+        color: pink;
+      }
+
+      /* Animation Pháo Hoa */
+      .particle.firework {
+        animation: particle-anim 1s forwards;
+      }
+      @keyframes particle-anim {
+        0% {
+          transform: translate(0, 0) scale(1);
+          opacity: 1;
+        }
+        100% {
+          transform: translate(var(--dx), var(--dy)) scale(0.5);
+          opacity: 0;
+        }
+      }
+
+      /* Animation Mưa Trái Tim (MỚI) */
+      .particle.rain {
+        animation: heart-fall var(--duration) linear forwards; /* Tốc độ và thời gian ngẫu nhiên */
+        transform: translateY(-50px); /* Bắt đầu từ ngoài màn hình */
+        opacity: 0.8;
+        font-size: var(--size);
+      }
+      @keyframes heart-fall {
+        0% {
+          transform: translateY(-50px) rotate(0deg);
+          opacity: 0;
+        }
+        5% {
+          opacity: 0.8;
+        }
+        100% {
+          transform: translateY(100vh) rotate(720deg); /* Rơi xuống và xoay */
+          opacity: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <section id="page1" class="page active">
+        <h1>Lời chúc 19/11 đặc biệt gửi đến Hoàng Anh của em! 💌</h1>
+        <p>
+          Mong rằng những lời chúc nhỏ bé này như là một món quà em dành chuẩn
+          bị cho anh.
+        </p>
+        <p>Anh hãy nhấn nút tiếp tục nhé!</p>
+        <button class="btn" onclick="nextPage()">➡️</button>
+      </section>
+
+      <section id="page2" class="page">
+        <h2>✨Anh yêu  ✨</h2>
+       <video
+        src="1.mp4"
+        alt="Video kỷ niệm"
+        class="page-image"
+        width="100"
+        height="100"
+        controls
+        loop
+        autoplay
+        muted
+        ></video>
+
+        <p>Anh đừng có cười nha, ý em muốn là lúc nào a cũng hồn nhiên vui vẻ như vậy.</p>
+        <p>Anh là người đã mang lại rất nhiều niềm vui và luôn là người đồng hành
+          cùng em.
+        </p>
+
+        <div class="nav-buttons">
+          <button class="btn back-btn" onclick="prevPage()">⬅️</button>
+          <button class="btn" onclick="nextPage()">➡️</button>
+        </div>
+      </section>
+
+      <section id="page3" class="page">
+        <div class="glowing-heart">❤️</div>
+        <style font-size: 100px; text-shadow: 0 0 10px red
+        filter: blur(0.5px);></style>
+        
+
+        <h1>🎉 Happy International Men's Day! 🎉</h1>
+        <p>Mong rằng những lời chúc nhỏ bé này như là 1 món quà em dành chuẩn bị cho anh, những yêu thương mà em gửi trong bức thư này sẽ là động lực mỗi khi anh mỏi mệt. Có thể khiến anh mỉm cười khi nhớ về em, em sẽ tin tình cảm này luôn sẽ là động lực để thắp lên ngọn lửa ấm áp trong trái tim anh, soi sáng mọi con đường anh đi. Em sẽ ở đây là chỗ dựa là điểm tựa mỗi khi anh cần.
+Anh hãy cố gắng theo đuổi những hoài bão mà anh đang và đã ấm ủ vì em luôn ủng hộ anh, anh nhé
+yêu anh</p>
+        <p style="font-style: italic">
+          Anh mãi là người hùng 62 tuyệt vời nhất của em Yêu anh! Hoàng Anh
+        </p>
+
+
+        <div class="nav-buttons">
+          <button class="btn back-btn" onclick="prevPage()">Quay lại ⬅️</button>
+        </div>
+      </section>
+    </div>
+
+    <div id="effects-canvas"></div>
+
+    <script>
+      const pages = document.querySelectorAll(".page");
+      const body = document.body;
+      const effectsCanvas = document.getElementById("effects-canvas");
+      let currentPageIndex = 0;
+      const totalPages = pages.length;
+
+      // Nội dung cho hiệu ứng
+      const fireworkContent = ["💞", "💞", "💞", "Em", "Yêu", "Anh", "19/11"];
+      const fireworkColors = [
+        "#FFC0CB",
+        "#FF69B4",
+        "#FF1493",
+        "#DB7093",
+        "#F4A7B6",
+      ];
+      const rainHearts = ["❤️", "💖", "💖"];
+
+      function updatePageDisplay() {
+        pages.forEach((page, index) => {
+          if (index === currentPageIndex) {
+            page.classList.add("active");
+          } else {
+            page.classList.remove("active");
+          }
+        });
+
+        // Điều chỉnh background và kích hoạt/dừng hiệu ứng
+        if (currentPageIndex === totalPages - 1) {
+          body.classList.add("dark-background");
+          effectsCanvas.classList.add("active");
+          startFireworks();
+          startHeartRain(); // KÍCH HOẠT MƯA TRÁI TIM
+        } else {
+          body.classList.remove("dark-background");
+          effectsCanvas.classList.remove("active");
+          stopFireworks();
+          stopHeartRain(); // DỪNG MƯA TRÁI TIM
+        }
+      }
+
+      function nextPage() {
+        if (currentPageIndex < totalPages - 1) {
+          currentPageIndex++;
+          updatePageDisplay();
+        }
+      }
+
+      function prevPage() {
+        if (currentPageIndex > 0) {
+          currentPageIndex--;
+          updatePageDisplay();
+        }
+      }
+
+      // --- LOGIC PHÁO HOA ---
+      let fireworkInterval;
+      function createFireworkParticle(x, y, content, color) {
+        const particle = document.createElement("div");
+        particle.classList.add("particle", "firework");
+        particle.innerHTML = content;
+        particle.style.left = `${x}px`;
+        particle.style.top = `${y}px`;
+        particle.style.color = color;
+
+        const angle = Math.random() * Math.PI * 2;
+        const distance = Math.random() * 200 + 50;
+        const dx = Math.cos(angle) * distance;
+        const dy = Math.sin(angle) * distance;
+
+        particle.style.setProperty("--dx", `${dx}px`);
+        particle.style.setProperty("--dy", `${dy}px`);
+
+        effectsCanvas.appendChild(particle);
+
+        setTimeout(() => {
+          particle.remove();
+        }, 3000);
+      }
+
+      function generateFirework() {
+        if (currentPageIndex !== totalPages - 1) return;
+
+        const centerX = window.innerWidth / 2;
+        const centerY = window.innerHeight / 2;
+
+        for (let i = 0; i < 30; i++) {
+          const randomContent =
+            fireworkContent[Math.floor(Math.random() * fireworkContent.length)];
+          const randomColor =
+            fireworkColors[Math.floor(Math.random() * fireworkColors.length)];
+          createFireworkParticle(centerX, centerY, randomContent, randomColor);
+        }
+      }
+
+      function startFireworks() {
+        if (!fireworkInterval) {
+          fireworkInterval = setInterval(generateFirework, 500);
+        }
+      }
+      function stopFireworks() {
+        if (fireworkInterval) {
+          clearInterval(fireworkInterval);
+          fireworkInterval = null;
+        }
+        // Xóa các hạt pháo hoa
+        effectsCanvas.querySelectorAll(".firework").forEach((p) => p.remove());
+      }
+
+      // --- LOGIC MƯA TRÁI TIM (MỚI) ---
+      let rainInterval;
+      function createRainHeart() {
+        if (currentPageIndex !== totalPages - 1) return;
+
+        const heart = document.createElement("div");
+        heart.classList.add("particle", "rain");
+        heart.innerHTML =
+          rainHearts[Math.floor(Math.random() * rainHearts.length)];
+
+        // Vị trí ngang ngẫu nhiên
+        heart.style.left = `${Math.random() * 100}vw`;
+        // Màu sắc và kích thước ngẫu nhiên
+        heart.style.color =
+          fireworkColors[Math.floor(Math.random() * fireworkColors.length)];
+        const size = Math.random() * 1 + 1; // Kích thước từ 1em đến 2em
+        heart.style.setProperty("--size", `${size}em`);
+
+        // Tốc độ và delay ngẫu nhiên
+        const duration = Math.random() * 5 + 5; // Thời gian rơi từ 5s đến 10s
+        heart.style.setProperty("--duration", `${duration}s`);
+        heart.style.animationDelay = `${Math.random() * 2}s`; // Delay để tạo hiệu ứng mưa đều
+
+        effectsCanvas.appendChild(heart);
+
+        // Xóa sau khi rơi xong
+        setTimeout(() => {
+          heart.remove();
+        }, duration * 1000 + 2000);
+      }
+
+      function startHeartRain() {
+        if (!rainInterval) {
+          rainInterval = setInterval(createRainHeart, 150);
+        } // Tần suất tạo trái tim
+      }
+
+      function stopHeartRain() {
+        if (rainInterval) {
+          clearInterval(rainInterval);
+          rainInterval = null;
+        }
+        // Xóa các hạt mưa trái tim
+        effectsCanvas.querySelectorAll(".rain").forEach((p) => p.remove());
+      }
+
+      // Khởi tạo hiển thị trang đầu tiên
+      updatePageDisplay();
+    </script>
+  </body>
+  
+</html>
